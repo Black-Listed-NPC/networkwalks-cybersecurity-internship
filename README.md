@@ -1,6 +1,6 @@
 # Networkwalks Cybersecurity Internship
 
-Documentation, investigation reports, packet analysis artifacts, and scorecards for the Cybersecurity Internship at Networkwalks.
+Documentation, investigation reports, packet analysis artifacts, pentest reports and scorecards for the Cybersecurity Internship at Networkwalks.
 
 ---
 
@@ -9,7 +9,7 @@ Documentation, investigation reports, packet analysis artifacts, and scorecards 
 | Track | Module / Focus Area | Documentation & Proofs | Status |
 |:---:|:---|:---|:---:|
 | **Week 1** | **SOC & Packet Forensics (Wireshark)** | [Week 1 Adv Project](Week1%20Adv%20Project/wireshark%20soc%20project_report.md) | **Completed (100%)** |
-| **Week 2** | Threat Detection & Incident Response | *Upcoming* | In Progress |
+| **Week 2** | **Footprinting & Network Scanning (theHarvester, Zenmap)** | [Week 2 Pentest Report](Week2%20Project/readme.md) | **Completed** |
 | **Week 3** | Endpoint Security & Log Analysis | *Upcoming* | Scheduled |
 | **Week 4** | SIEM Engineering & Capstone Incident Triage | *Upcoming* | Scheduled |
 
@@ -30,6 +30,18 @@ Complete investigation write-up: **[Wireshark SOC Project Report](Week1%20Adv%20
 
 ---
 
+## Week 2: Footprinting & Network Scanning (Pentest Phases 1 & 2)
+
+Complete pentest write-up: **[Week 2 Penetration Testing Report](Week2%20Project/readme.md)** · Authorization: **[Letter of Authorization](Week2%20Project/Letter-of-Authorization.md)**
+
+| Module | Objective | Tool & Technique | Key Result | Proof |
+|:---:|:---|:---|:---|:---:|
+| **W2-PM4** | Passive footprinting of networkwalks.com | theHarvester 4.11.1 using crtsh, duckduckgo, yahoo, hackertarget and rapiddns | 16 host records found; cPanel/Webmail/WebDisk portals all on one IP (192.232.216.135); no emails leaked | [View Result](Week2%20Project/screenshots/03-harvester-results.png) |
+| **W2-PM5** | Network scanning of own lab subnet 192.168.46.0/24 | Zenmap / Nmap 7.99: Ping, Quick and Intense scans, Topology | 4 live hosts, no open TCP ports, DNS 53/tcp filtered on gateway, OS fingerprint blocked | [View Result](Week2%20Project/screenshots/11-zenmap-topology.png) |
+| **W2-PM-FINAL** | Detailed pentest report | Findings, severity ratings, recommendations | 8 findings documented with remediation steps | [View Report](Week2%20Project/readme.md) |
+
+---
+
 ## Repository Structure
 
 ```text
@@ -43,4 +55,21 @@ networkwalks-cybersecurity-internship/
 │   ├── Lab 6 Result - Yash Kumar Kumawat.png
 │   ├── Lab 7 Result - Yash Kumar Kumawat.png
 │   └── Lab 8 Result - Yash Kumar Kumawat.png
+├── Week2 Project/
+│   ├── readme.md
+│   ├── Letter-of-Authorization.md
+│   └── screenshots/
+│       ├── 01-harvester-help.png
+│       ├── 02-harvester-scan.png
+│       ├── 03-harvester-results.png
+│       ├── 04-ip-a.png
+│       ├── 05-nmap-version.png
+│       ├── 06-zenmap-window.png
+│       ├── 07-zenmap-ping-scan.png
+│       ├── 08-zenmap-quick-scan.png
+│       ├── 09-zenmap-intense-scan-1.png
+│       ├── 09-zenmap-intense-scan-2.png
+│       ├── 10-zenmap-ports-hosts.png
+│       └── 11-zenmap-topology.png
 └── week-1-project/
+```
