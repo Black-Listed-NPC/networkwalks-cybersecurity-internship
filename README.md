@@ -83,7 +83,7 @@ networkwalks-cybersecurity-internship/
 │       ├── 10-zenmap-ports-hosts.png
 │       └── 11-zenmap-topology.png
 ├── Week3 Project/
-│   ├── Week3_Password_Cracking_Report.docx
+│   ├── Week3 Password Cracking Report.pdf
 │   └── screenshots/
 │       ├── 01-john-folder.png
 │       ├── 02-johnny-settings.png
