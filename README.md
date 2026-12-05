@@ -11,7 +11,7 @@ Documentation, investigation reports, packet analysis artifacts, pentest reports
 | **Week 1** | **SOC & Packet Forensics (Wireshark)** | [Week 1 Adv Project](Week1%20Adv%20Project/wireshark%20soc%20project_report.md) | **Completed (100%)** |
 | **Week 2** | **Footprinting & Network Scanning (theHarvester, Zenmap)** | [Week 2 Pentest Report](Week2%20Project/readme.md) | **Completed** |
 | **Week 3** | **Password Cracking (John the Ripper, NetworkWalks Tools)** | [Week 3 Password Cracking Report](Week3%20Project/Week3_Password_Cracking_Report.docx) | **Completed** |
-| **Week 4** | SIEM Engineering & Capstone Incident Triage | *Upcoming* | Scheduled |
+| **Week 4** | **Black-Box Web App Pentest (SQLi, Password Cracking, Metadata Recon)** | [Week 4 Pentest Report](Week4%20Project/readme.md) | **Completed** |
 
 ---
 
@@ -50,6 +50,19 @@ Complete report: **[Week 3 Password Cracking Report](Week3%20Project/Week3_Passw
 |:---:|:---|:---|:---|:---:|
 | **W3-PM1** | Recover the password of My Locked PDF1.pdf | Online HashCrack extractor, Johnny 2.2 GUI, John the Ripper 1.9.0-jumbo-1 (`john`, `john --show`) | Password `good-luck`; flag `nw{cybersecurity_flag_captured_2608}` | [View Result](Week3%20Project/screenshots/05-johnny-cracked.png) |
 | **W3-PM2** | Recover the password of My Locked PDF1 (for NW Tools Lab WK3-PM2).pdf | NetworkWalks Hash Calculator and Password Cracker (dictionary attack, built-in list of 100 passwords) | Password `password1`; flag `nw{networkwalks_flag1_jtr_270521_1}` | [View Result](Week3%20Project/screenshots/11-nw-cracking-match.png) |
+
+---
+
+## Week 4: Mediroza General Hospital — Black-Box Pentest
+
+Complete pentest write-up: **[Week 4 Penetration Testing Report](Week4%20Project/readme.md)** · Full report (PDF): **[Penetration Testing Report - Mediroza General Hospital.pdf](Week4%20Project/Penetration%20Testing%20Report%20-%20Mediroza%20General%20Hospital.pdf)**
+
+| Milestone | Objective | Tool & Technique | Key Result | Proof |
+|:---:|:---|:---|:---|:---:|
+| **W4-PM1** | Initial access via the patient login portal | `robots.txt` enumeration, username enumeration, SQL injection (`admin' --`) | Full authentication bypass with no valid credentials; 3 encrypted patient PDFs downloaded | [View Result](Week4%20Project/screenshots/ss05_06_login_and_reports.png) |
+| **W4-PM2** | Cracking the encrypted PDF reports | Networkwalks Hash Calculator + Password Cracker, John the Ripper (rockyou-style wordlist), `qpdf` | Reports 1 & 2 cracked (`123456`, `password`); Report 3 cracked (`!@#$%^&`) after default wordlist failed | [View Result](Week4%20Project/screenshots/ss09b_report3_jtr_success.png) |
+| **W4-PM3** | Deep reconnaissance & secondary exposure | `exiftool` metadata analysis, directory-listing discovery on `/old/` | Leaked metadata pointed to a forgotten DB backup; full plaintext staff salary + shareholder data exposed | [View Result](Week4%20Project/screenshots/ss11_old_directory.png) |
+| **W4-PM-FINAL** | Detailed pentest report | Findings, severity ratings, recommendations | 7 findings documented (3 Critical, 3 High, 2 Medium) with remediation steps | [View Report](Week4%20Project/readme.md) |
 
 ---
 
@@ -100,5 +113,27 @@ networkwalks-cybersecurity-internship/
 │       ├── 13-nw-pdf2-flag.png
 │       ├── 14-hash1-notepad.png
 │       └── 15-john-cli-show.png
+├── Week4 Project/
+│   ├── readme.md
+│   ├── Penetration Testing Report - Mediroza General Hospital.pdf
+│   └── screenshots/
+│       ├── ss01_robots.png
+│       ├── ss02_loginpage.png
+│       ├── ss03a_usernamenotfound.png
+│       ├── ss03b_incorrectpassword.png
+│       ├── ss04_sqlerror.png
+│       ├── ss05_06_login_and_reports.png
+│       ├── ss07a_hash_report1.png
+│       ├── ss07b_hash_report2.png
+│       ├── ss07c_hash_report3.png
+│       ├── ss08a_crack_report1.png
+│       ├── ss08b_crack_report2.png
+│       ├── ss09a_report3_exhausted.png
+│       ├── ss09b_report3_jtr_success.png
+│       ├── ss10_exiftool.png
+│       ├── ss11_old_directory.png
+│       ├── ss12a_staff_table_part1.png
+│       ├── ss12b_staff_table_part2.png
+│       └── ss12c_shareholder_table.png
 └── week-1-project/
 ```
